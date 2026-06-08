@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Fabricio Artur // JS Experiments</title>
+  <meta name="description" content="Advanced interactive JavaScript sandbox projects including physics canvas, kanban board, and sorting visualizer.">
+  <meta name="author" content="Fabricio Artur">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="logo-area">
+          <div class="logo-title">
+            <span class="logo-dot" aria-hidden="true"></span>
+            <span>fabricio // labs</span>
+          </div>
+        </div>
+        <nav aria-label="Labs Navigation">
+          <ul class="nav-menu">
+            <li>
+              <button class="nav-btn active" data-tab="physics" aria-controls="physics-panel" aria-selected="true">
+                <span>⚡</span> Physics Engine
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" data-tab="kanban" aria-controls="kanban-panel" aria-selected="false">
+                <span>📋</span> Kanban Board
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" data-tab="visualizer" aria-controls="visualizer-panel" aria-selected="false">
+                <span>📊</span> Algo Visualizer
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      
+      <div class="sidebar-footer">
+        <p>experiments.js.org</p>
+        <p style="opacity: 0.5; font-size: 0.7rem; margin-top: 4px;">Host: GitHub Pages</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      
+      <!-- TAB 1: PHYSICS MODULE PANEL -->
+      <section id="physics-panel" class="tab-panel active" role="tabpanel" aria-labelledby="tab-physics">
+        <div class="panel-header">
+          <h2 class="panel-title">Particle Physics Sandbox</h2>
+          <p class="panel-desc">Simulador interativo de vetores com colisões elásticas e atração gravitacional gerada por mouse.</p>
+        </div>
+        
+        <div class="physics-container">
+          <div class="canvas-wrapper">
+            <canvas id="physics-canvas"></canvas>
+          </div>
+          
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="slider-count" class="control-label">
+                <span>Particle Count</span>
+                <span id="val-count">80</span>
+              </label>
+              <input type="range" id="slider-count" class="control-slider" min="10" max="200" value="80">
+            </div>
+            
+            <div class="control-group">
+              <label for="slider-speed" class="control-label">
+                <span>Max Speed</span>
+                <span id="val-speed">1.5</span>
+              </label>
+              <input type="range" id="slider-speed" class="control-slider" min="0.2" max="5.0" step="0.1" value="1.5">
+            </div>
+
+            <div class="control-group">
+              <label for="slider-gravity" class="control-label">
+                <span>Mouse Gravity</span>
+                <span id="val-gravity">1.2</span>
+              </label>
+              <input type="range" id="slider-gravity" class="control-slider" min="0.1" max="4.0" step="0.1" value="1.2">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: KANBAN BOARD PANEL -->
+      <section id="kanban-panel" class="tab-panel" role="tabpanel" aria-labelledby="tab-kanban">
+        <div class="panel-header">
+          <h2 class="panel-title">Drag &amp; Drop Kanban</h2>
+          <p class="panel-desc">Quadro de tarefas interativo utilizando a API de Drag and Drop nativa do HTML5 com sincronização no LocalStorage.</p>
+        </div>
+        
+        <div class="kanban-board">
+          <!-- TODO Column -->
+          <div class="kanban-column" id="col-todo" data-status="todo">
+            <div class="column-header">
+              <h3 class="column-title">A Fazer</h3>
+              <span class="task-count" id="count-todo">0</span>
+            </div>
+            <div class="task-list" id="list-todo"></div>
+            <form class="add-task-form" id="form-todo">
+              <input type="text" class="task-input" id="input-todo" placeholder="Nova tarefa..." required autocomplete="off">
+              <button type="submit" class="task-submit-btn" aria-label="Add Task">+</button>
+            </form>
+          </div>
+
+          <!-- IN PROGRESS Column -->
+          <div class="kanban-column" id="col-progress" data-status="progress">
+            <div class="column-header">
+              <h3 class="column-title">Fazendo</h3>
+              <span class="task-count" id="count-progress">0</span>
+            </div>
+            <div class="task-list" id="list-progress"></div>
+            <form class="add-task-form" id="form-progress">
+              <input type="text" class="task-input" id="input-progress" placeholder="Nova tarefa..." required autocomplete="off">
+              <button type="submit" class="task-submit-btn" aria-label="Add Task">+</button>
+            </form>
+          </div>
+
+          <!-- COMPLETED Column -->
+          <div class="kanban-column" id="col-done" data-status="done">
+            <div class="column-header">
+              <h3 class="column-title">Concluído</h3>
+              <span class="task-count" id="count-done">0</span>
+            </div>
+            <div class="task-list" id="list-done"></div>
+            <form class="add-task-form" id="form-done">
+              <input type="text" class="task-input" id="input-done" placeholder="Nova tarefa..." required autocomplete="off">
+              <button type="submit" class="task-submit-btn" aria-label="Add Task">+</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ALGORITHM VISUALIZER PANEL -->
+      <section id="visualizer-panel" class="tab-panel" role="tabpanel" aria-labelledby="tab-visualizer">
+        <div class="panel-header">
+          <h2 class="panel-title">Sorting Algorithm Visualizer</h2>
+          <p class="panel-desc">Demonstração visual do funcionamento interno de algoritmos de ordenação rodando de forma assíncrona.</p>
+        </div>
+        
+        <div class="visualizer-container">
+          <div class="chart-area" id="visualizer-chart"></div>
+          
+          <div class="visualizer-controls">
+            <div class="btn-row">
+              <button class="visualizer-btn" id="btn-generate">Gerar Novo Vetor</button>
+              <button class="visualizer-btn action" id="btn-bubble">Bubble Sort</button>
+              <button class="visualizer-btn action" id="btn-selection">Selection Sort</button>
+            </div>
+            
+            <div class="control-group" style="max-width: 300px;">
+              <label for="slider-speed-visualizer" class="control-label">
+                <span>Sorting Speed</span>
+                <span id="val-speed-visualizer">30ms</span>
+              </label>
+              <input type="range" id="slider-speed-visualizer" class="control-slider" min="5" max="200" value="30">
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+  </div>
+
+  <!-- Script Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
